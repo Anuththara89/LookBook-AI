@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    container_name: lookbook-db
+    environment:
+      POSTGRES_DB: lookbook
+      POSTGRES_USER: lookbook
+      POSTGRES_PASSWORD: lookbook_dev
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - lookbook-db-data:/var/lib/postgresql/data
+
+volumes:
+  lookbook-db-data:
